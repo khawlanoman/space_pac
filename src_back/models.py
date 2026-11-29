@@ -86,20 +86,21 @@ class Game_config(BaseModel):
             print("error: level_max_time should be a  float ")
             data["level_max_time"] = 90
 
-        for level in levels:
-            if not isinstance(level, dict):
-                continue
+        if isinstance(levels, list):
+            for level in levels:
+                if not isinstance(level, dict):
+                    continue
 
-            width = level.get("width")
-            height = level.get("height")
+                width = level.get("width")
+                height = level.get("height")
 
-            if not isinstance(width, int):
-                print(f"Error: width {width} should be an integer")
-                level["width"] = 10
+                if not isinstance(width, int):
+                    print(f"Error: width {width} should be an integer")
+                    level["width"] = 10
 
-            if not isinstance(height, int):
-                print(f"Error: height {height}should be an integer")
-                level["height"] = 10
+                if not isinstance(height, int):
+                    print(f"Error: height {height}should be an integer")
+                    level["height"] = 10
 
         return data
 

@@ -4,7 +4,7 @@ from .models import Game_config
 from typing import Any
 
 
-def remove_comments(file) -> str:
+def remove_comments(file: str) -> str:
     """ this function is for  handle the comments in  config file """
     clean_data = ""
     lines = file.splitlines()
@@ -30,15 +30,18 @@ def remove_comments(file) -> str:
             if not value.strip() or value.strip() == ",":
                 line_t = key + ': "a",'
 
-        if (cut < len(line) and line_t.strip()
-            and not line_t.rstrip().endswith((',', '{', '[', ':'))):
-            nxt = next((l.strip() for l in lines[idx+1:] if l.strip()), "")
+        if (
+            cut < len(line)
+            and line_t.strip()
+            and not line_t.rstrip().endswith((',', '{', '[', ':'))
+           ):
+            nxt = next((s for s in (line.strip()
+                        for line in lines[idx + 1:]) if s), "")
             if nxt.startswith('"'):
                 line_t = line_t.rstrip() + ","
 
         clean_data += line_t + "\n"
 
-    print(clean_data)
     return clean_data
 
 
